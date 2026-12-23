@@ -1,0 +1,5 @@
+name,city,area_sqft,usable_pct,orientation,tilt_deg,shade_obstacles,roof_type,roof_age_years,monthly_units,tariff_per_kwh,category,houses,sanctioned_load_kw,cost_per_kw,self_consumption_pct,export_per_kwh
+Wing A terrace (fictional),mumbai,3200,64,S,18,2,rcc,9,5200,9.5,society,48,70,58000,74,2.82
+Wing B terrace (fictional),mumbai,2600,58,SW,18,4,rcc,12,4100,9.5,society,40,60,58000,70,2.82
+Clubhouse roof (fictional),mumbai,1400,70,S,15,1,rcc,6,1800,10.2,society,48,35,60000,82,2.82
+Old annexe (fictional),mumbai,1100,45,NE,20,5,rcc,24,900,9.5,society,24,25,62000,60,2.82

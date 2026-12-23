@@ -1,0 +1,29 @@
+@media (max-width:980px){
+  .hero-grid,.ledger-grid,.portfolio-grid,.two-col{grid-template-columns:1fr}
+  .inputs{border-right:0;border-bottom:1px solid var(--line)}
+  .plans{grid-template-columns:1fr}
+  .plan.featured{transform:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .brand-sub{display:none}
+}
+@media (max-width:560px){
+  .navlinks{gap:.85rem}
+  .navlinks a{font-size:.85rem;white-space:nowrap}
+  .navlinks a:nth-child(2),.navlinks a:nth-child(5){display:none}
+  .field-row{flex-direction:column}
+  .field-row.three{flex-direction:row}
+  .stats{grid-template-columns:1fr 1fr;gap:.8rem}
+  .chart small{display:none}
+  .part{grid-template-columns:64px 84px 1fr}
+  .part small{display:none}
+  .hero-card{box-shadow:8px 8px 0 rgba(242,160,7,.85)}
+  .btn{width:100%;justify-content:center}
+  .cta-row .btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  .ticker-track{animation:none}
+  .reveal{opacity:1;transform:none}
+  .hero h1 .mask>span{transform:none}
+}

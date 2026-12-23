@@ -1,0 +1,4 @@
+name,city,area_sqft,usable_pct,orientation,tilt_deg,shade_obstacles,roof_type,roof_age_years,monthly_units,tariff_per_kwh,category,houses,sanctioned_load_kw,cost_per_kw,self_consumption_pct,export_per_kwh
+Warehouse shed (fictional),pune,9000,78,S,12,0,metal,7,9500,8.8,sme,0,120,52000,88,2.8
+Factory annexe (fictional),ahmedabad,15000,72,S,15,1,metal,5,18000,8.2,sme,0,250,50000,90,2.25
+Office terrace (fictional),bengaluru,3800,60,SE,14,3,rcc,8,6200,9.8,sme,0,80,56000,78,3.0

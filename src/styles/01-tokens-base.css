@@ -1,0 +1,52 @@
+/* SunLedger design tokens — warm paper field, deep green ink, solar amber.
+   One easing family. Type is the poster. */
+:root{
+  --paper:#f6f1e3; --paper-2:#efe6d0; --card:#fffdf6;
+  --ink:#17201a; --ink-2:#3d4a40; --dim:#6b7768;
+  --amber:#f2a007; --amber-deep:#b97a04; --teal:#0e6b5c; --terra:#c6532e;
+  --line:rgba(23,32,26,.16); --line-strong:rgba(23,32,26,.34);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --radius:18px;
+  --font:"Archivo",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --serif:"Fraunces",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--amber);color:var(--ink)}
+a{color:var(--teal);font-weight:650}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#scrollProgress{position:fixed;inset:0 auto auto 0;height:4px;width:100%;background:linear-gradient(90deg,var(--amber),var(--terra));transform:scaleX(0);transform-origin:0 50%;z-index:60}
+.ticker{background:var(--ink);color:#f3e9cf;overflow:hidden;padding:.45rem 0;font-family:var(--mono);font-size:.74rem;letter-spacing:.02em}
+.ticker-track{display:flex;gap:1.6rem;width:max-content;animation:tick 46s linear infinite;white-space:nowrap}
+.ticker-track i{color:var(--amber);font-style:normal}
+@keyframes tick{to{transform:translateX(-50%)}}
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:.8rem;padding-bottom:.8rem}
+.brand{font-weight:850;font-size:1.22rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:.55rem}
+.brand i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd35c,var(--amber) 65%);box-shadow:0 0 0 3px var(--ink) inset;display:inline-block}
+.brand-sub{font-weight:550;color:var(--dim);font-size:.92rem}
+.navlinks{display:flex;gap:1.3rem}
+.navlinks a{color:var(--ink-2);text-decoration:none;font-weight:650;font-size:.95rem;position:relative}
+.navlinks a::after{content:"";position:absolute;left:0;bottom:-3px;height:2px;width:100%;background:var(--amber);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease)}
+.navlinks a:hover::after{transform:scaleX(1)}
+section{padding:clamp(3.2rem,8vw,6rem) 0}
+.sec-num{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;color:var(--amber-deep);font-weight:600}
+.sec-head{max-width:820px;margin-bottom:2.2rem}
+.title{font-size:clamp(2.1rem,5.4vw,3.9rem);line-height:1.02;letter-spacing:-.03em;font-weight:850;margin:.6rem 0 1rem}
+.title .serif,.serif{font-family:var(--serif);font-style:italic;font-weight:560;letter-spacing:-.01em}
+.hl{background:linear-gradient(transparent 62%,rgba(242,160,7,.55) 62%);padding:0 .08em}
+.sec-sub{font-size:1.08rem;color:var(--ink-2);max-width:68ch}
+.note{color:var(--dim);font-size:.92rem;margin-top:1rem;max-width:85ch}
+.mono-note{font-family:var(--mono);font-size:.74rem;color:var(--dim);margin-top:.6rem}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.82rem 1.35rem;border-radius:999px;font-weight:750;font-size:.98rem;text-decoration:none;cursor:pointer;border:2px solid var(--ink);transition:transform .35s var(--ease),background .35s var(--ease),color .35s var(--ease);min-height:48px}
+.btn-solid{background:var(--ink);color:#f7efdb}
+.btn-solid:hover{background:var(--teal);border-color:var(--teal)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--amber)}
+.cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}

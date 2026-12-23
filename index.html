@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f6f1e3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='42' r='26' fill='%23f2a007'/%3E%3Crect x='14' y='72' width='72' height='8' rx='4' fill='%2317201a'/%3E%3C/svg%3E">
+<title>SunLedger — Rooftop Solar Intelligence for India</title>
+<meta name="description" content="SunLedger is an independent rooftop solar intelligence ledger for Indian homes, housing societies and SMEs: suitability scoring, generation ranges with assumptions shown, PM Surya Ghar subsidy maths, quote sanity checks and portfolio ranking. No installer commissions, no savings guarantees.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,650&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dist/styles.css">
+</head>
+<body>
+<div id="scrollProgress" aria-hidden="true"></div>
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+<nav aria-label="Page"><div class="wrap">
+  <a class="brand" href="#top"><i aria-hidden="true"></i> SunLedger<span class="brand-sub">&nbsp;· Rooftop Solar Intelligence</span></a>
+  <div class="navlinks">
+    <a href="#ledger">Ledger</a><a href="#portfolio">Societies</a><a href="#quote">Quote check</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <span class="eyebrow"><span class="dot"></span> Independent · No installer commissions · Ranges, not promises</span>
+  <h1>
+    <span class="mask"><span>Your roof already</span></span>
+    <span class="mask"><span>earns <em class="hl">sunlight.</em></span></span>
+    <span class="mask"><span class="outline">Nobody shows</span></span>
+    <span class="mask"><span>the <span class="serif">ledger.</span></span></span>
+  </h1>
+  <div class="hero-grid">
+    <div>
+      <p class="tagline">Rooftop Solar Intelligence. <span>Every assumption on the page.</span></p>
+      <p class="lede">Installer calculators end in a phone number and a point estimate. <strong>SunLedger is the independent ledger underneath:</strong> score the roof, model generation as an honest range, apply the real PM Surya Ghar slabs, sanity-check any quote against published benchmarks, and rank a whole society's roofs from one CSV — in your browser, offline-capable, with nothing sent anywhere.</p>
+      <div class="cta-row">
+        <a class="btn btn-solid magnetic" href="#ledger">Open the ledger ↓</a>
+        <a class="btn btn-ghost magnetic" href="#portfolio">Rank a society's roofs</a>
+        <a class="btn btn-ghost magnetic" href="#quote">Check a quote</a>
+      </div>
+      <p class="note">Demo inputs are fictional and labelled. Your inputs never leave this tab unless you export a report.</p>
+    </div>
+    <div class="hero-card" aria-label="Live ledger preview">
+      <h2><span id="heroRoofName">Demo society terrace · Mumbai</span><b id="heroScore">— / 100</b></h2>
+      <div class="big-count"><span id="heroKwp">—</span><small> kWp fits this roof</small></div>
+      <p id="heroLine">Move any input in the ledger below — this card, the chart and the money all recompute together.</p>
+      <div class="hero-bars" id="heroBars" aria-hidden="true"></div>
+      <p class="mono-note">Monthly generation shape · monsoon dip included · illustrative distribution of the annual range</p>
+    </div>
+  </div>
+  <figure class="hero-img">
+    <img id="heroImg" src="data:," fetchpriority="high" width="1280" height="720" alt="Photorealistic illustration of solar panels on elevated frames on a Mumbai housing-society terrace at dawn, with water tanks, pigeons and apartment buildings behind">
+    <figcaption>AI-generated illustration, labelled as such — not a photograph of a real installation. <b>The numbers below are the real part, and every one is cited.</b></figcaption>
+  </figure>
+  <div class="stats">
+    <div class="stat"><div class="num">~132 GW</div><div class="lbl">residential rooftop potential (ISMA, Sep 2026)</div></div>
+    <div class="stat"><div class="num">~17 GW</div><div class="lbl">residential rooftop installed — ~115 GW still idle</div></div>
+    <div class="stat"><div class="num">₹78,000</div><div class="lbl">max PM Surya Ghar central subsidy per home (3 kW+)</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl">installer commissions taken by this ledger</div></div>
+  </div>
+  <p class="note">Potential vs installed: ISMA “India's Residential Rooftop Solar Market” report, Sep 2026, via <a href="https://www.pv-magazine.com/2026/09/17/india-could-add-9-15-gw-of-residential-rooftop-solar-annually-through-2030-isma/" target="_blank" rel="noopener">pv-magazine</a> (consumption-based estimate; sensitivity 111–153 GW). Subsidy slabs: MNRE PM Surya Ghar guidelines, 7 Jun 2024. Scheme currently runs to 31 Mar 2027 — verify on the national portal.</p>
+</div></header>
+
+<section><div class="wrap">
+  <div class="sec-head reveal"><span class="sec-num">01 / THE GAP</span>
+    <h2 class="title">Calculators sell panels.<br><span class="serif">Ledgers tell truth.</span></h2>
+    <p class="sec-sub">SolarSquare, Tata Power Solar and Freyr Energy build and sell systems — their calculators are good sales tools. PVWatts models production brilliantly but knows nothing of Indian subsidies or DISCOMs. Project Sunroof mapped roofs, mostly outside India. <strong>Nobody independent does the whole Indian ledger.</strong> That is the gap SunLedger fills.</p></div>
+  <div class="table-scroll reveal"><table class="compare" id="compareTable">
+    <caption class="sr-only">Comparison of SunLedger with installer calculators, PVWatts and Project Sunroof, based on their public pages checked December 2026</caption>
+    <thead><tr><th>Capability</th><th>Installer calculators</th><th>PVWatts (NREL)</th><th>Project Sunroof</th><th class="us">SunLedger</th></tr></thead>
+    <tbody>
+      <tr><td>Independent of selling you panels</td><td>No — lead generation</td><td>Yes</td><td>Yes</td><td class="us">Yes — no commissions</td></tr>
+      <tr><td>Generation as a range + assumptions</td><td>Usually a point estimate</td><td>Monthly production model</td><td>Sunlight hours estimate</td><td class="us">Range + every assumption printed</td></tr>
+      <tr><td>PM Surya Ghar slabs (home + society)</td><td>Headline subsidy</td><td>No</td><td>No (non-India incentives)</td><td class="us">Full slabs incl. society 3 kW/house cap</td></tr>
+      <tr><td>State net / virtual / group metering notes</td><td>“We handle it”</td><td>No</td><td>No</td><td class="us">Per-state caveats, DISCOM check flagged</td></tr>
+      <tr><td>Society/SME portfolio ranking (CSV)</td><td>No</td><td>No</td><td>No</td><td class="us">Yes — aggregate + rank roofs</td></tr>
+      <tr><td>Installer quote sanity check (₹/kW)</td><td>They are the quote</td><td>No</td><td>No</td><td class="us">Yes — published benchmark bands</td></tr>
+      <tr><td>Works offline, data stays on device</td><td>No</td><td>No</td><td>No</td><td class="us">Yes — static, client-side</td></tr>
+      <tr><td>Open source, auditable maths</td><td>No</td><td>Model documented</td><td>No</td><td class="us">Yes — MIT, unit-tested core</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Competitor characterisation from their public calculator pages checked 23 Dec 2026: <a href="https://www.solarsquare.in/solar-calculator/" target="_blank" rel="noopener">SolarSquare</a>, <a href="https://freyrenergy.com/freyr-solar-calculator-here-is-how-you-can-save-big-with-solar/" target="_blank" rel="noopener">Freyr Energy</a>. PVWatts/Project Sunroof scope from public tool descriptions. If a competitor ships one of these, the table should change — open an issue.</p>
+</div></section>
+
+<section id="ledger"><div class="wrap">
+  <div class="sec-head reveal"><span class="sec-num">02 / THE LEDGER</span>
+    <h2 class="title">Score the roof.<br><span class="hl">Read the range.</span></h2>
+    <p class="sec-sub">Defaults below are a <strong>fictional demo roof</strong> in Mumbai. Replace them with your terrace, your bill and your DISCOM's export rate. Every output recomputes live; nothing is uploaded.</p></div>
+
+  <div class="desk reveal">
+    <div class="desk-bar"><span class="t"><span class="dot"></span> Roof ledger · live model</span>
+      <span class="mono" id="syncStatus">● online · queue 0</span><span class="clock" id="clock">--:-- IST</span></div>
+    <div class="ledger-grid">
+      <form class="inputs" id="ledgerForm" aria-label="Roof inputs">
+        <div class="field"><label for="inName">Roof name</label><input id="inName" value="Demo society terrace (fictional)" autocomplete="off"></div>
+        <div class="field-row">
+          <div class="field"><label for="inCity">City preset</label><select id="inCity"></select></div>
+          <div class="field"><label for="inCategory">Category</label><select id="inCategory">
+            <option value="residential">Home</option><option value="society" selected>Housing society</option><option value="sme">SME / commercial</option></select></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="inArea">Roof area (sq ft)</label><input id="inArea" type="number" min="50" step="10" value="2400"></div>
+          <div class="field"><label for="inUsable">Usable share (%)</label><input id="inUsable" type="number" min="10" max="100" step="1" value="62"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="inOrientation">Panel direction</label><select id="inOrientation"></select></div>
+          <div class="field"><label for="inTilt">Tilt (degrees)</label><input id="inTilt" type="number" min="0" max="45" step="1" value="18"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="inRoofType">Roof type</label><select id="inRoofType"></select></div>
+          <div class="field"><label for="inRoofAge">Roof age (years)</label><input id="inRoofAge" type="number" min="0" max="60" step="1" value="9"></div>
+        </div>
+        <fieldset class="shade-box"><legend>Shading obstacles</legend>
+          <div class="field-row three">
+            <div class="field"><label for="inShadeLight">Light</label><input id="inShadeLight" type="number" min="0" max="20" value="2"></div>
+            <div class="field"><label for="inShadeMed">Medium</label><input id="inShadeMed" type="number" min="0" max="20" value="1"></div>
+            <div class="field"><label for="inShadeHeavy">Heavy</label><input id="inShadeHeavy" type="number" min="0" max="20" value="0"></div>
+          </div>
+          <p class="hint">Tanks, parapets, lift rooms, trees, neighbouring blocks. Loss model shown in assumptions.</p>
+        </fieldset>
+        <div class="field-row">
+          <div class="field"><label for="inUnits">Monthly units (kWh)</label><input id="inUnits" type="number" min="0" step="10" value="4200"></div>
+          <div class="field"><label for="inHouses">Houses (society)</label><input id="inHouses" type="number" min="0" step="1" value="48"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="inTariff">Tariff (₹/kWh)</label><input id="inTariff" type="number" min="0" step="0.1" value="9.5"></div>
+          <div class="field"><label for="inExport">Export credit (₹/kWh)</label><input id="inExport" type="number" min="0" step="0.1" value="2.82"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="inSelf">Self-consumption (%)</label><input id="inSelf" type="number" min="0" max="100" step="1" value="72"></div>
+          <div class="field"><label for="inCostPerKw">Cost (₹/kW)</label><input id="inCostPerKw" type="number" min="10000" step="1000" value="58000"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="inSanctioned">Sanctioned load (kW)</label><input id="inSanctioned" type="number" min="0" step="1" value="60"></div>
+          <div class="field check-field"><label><input id="inSpecial" type="checkbox"> Special-category state/UT</label></div>
+        </div>
+      </form>
+
+      <div class="outputs" aria-live="polite">
+        <div class="score-row">
+          <div class="score-ring" id="scoreRing"><span id="scoreNum">—</span><small>/ 100</small></div>
+          <div><div class="grade" id="scoreGrade">—</div><div class="score-parts" id="scoreParts"></div></div>
+        </div>
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <h3 class="out-h">Monthly generation range (kWh)</h3>
+        <div class="chart" id="monthChart" role="img" aria-label="Bar chart of monthly generation range with monsoon dip"></div>
+        <h3 class="out-h">Panel layout sketch</h3>
+        <div class="layout-viz" id="layoutViz" aria-label="Schematic panel layout grid"></div>
+        <p class="hint" id="layoutNote"></p>
+        <div class="summary-box">
+          <div class="summary-head"><strong>Plain-language summary</strong>
+            <div class="toggle" role="group" aria-label="Summary language">
+              <button type="button" id="langEn" class="on">English</button><button type="button" id="langHi">Hinglish</button>
+            </div></div>
+          <p id="summaryText"></p>
+        </div>
+        <div class="warnings" id="warnings"></div>
+        <details class="assumptions"><summary>Assumptions &amp; audit trail — read before trusting any number</summary>
+          <ul id="assumptionList"></ul></details>
+        <div class="cta-row">
+          <button class="btn btn-solid magnetic" id="exportReport" type="button">Download report (.md)</button>
+          <button class="btn btn-ghost magnetic" id="queuePacket" type="button">Queue offline packet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="portfolio"><div class="wrap">
+  <div class="sec-head reveal"><span class="sec-num">03 / SOCIETIES &amp; SMEs</span>
+    <h2 class="title">One CSV.<br><span class="serif">Every roof ranked.</span></h2>
+    <p class="sec-sub">Committees don't decide on one terrace; they decide on twelve. Import a roof list, get suitability-ranked aggregation — total kWp, generation range, subsidy and net cost — then export the ranked sheet for the meeting. The sample below is <strong>fictional</strong>.</p></div>
+  <div class="desk reveal">
+    <div class="desk-bar"><span class="t"><span class="dot"></span> Portfolio import</span><span class="mono" id="portfolioStatus">sample loaded</span></div>
+    <div class="portfolio-grid">
+      <div>
+        <label class="sr-only" for="csvInput">Roof portfolio CSV</label>
+        <textarea id="csvInput" rows="9" spellcheck="false"></textarea>
+        <div class="cta-row">
+          <button class="btn btn-solid magnetic" id="runCsv" type="button">Rank these roofs</button>
+          <label class="btn btn-ghost magnetic file-btn">Import .csv file<input id="csvFile" type="file" accept=".csv,text/csv" hidden></label>
+          <button class="btn btn-ghost magnetic" id="exportCsv" type="button">Export ranked CSV</button>
+        </div>
+        <p class="hint">Columns: name, city, area_sqft, usable_pct, orientation, tilt_deg, shade_obstacles, roof_type, roof_age_years, monthly_units, tariff_per_kwh, category, houses, sanctioned_load_kw, cost_per_kw, self_consumption_pct, export_per_kwh. Only name + area_sqft required.</p>
+        <div class="warnings" id="csvErrors"></div>
+      </div>
+      <div>
+        <div class="kpi-grid" id="portfolioTotals"></div>
+        <div class="table-scroll"><table class="rank" id="rankTable">
+          <thead><tr><th>#</th><th>Roof</th><th>Score</th><th>kWp</th><th>Year-1 kWh</th><th>Net cost</th><th>Payback</th></tr></thead>
+          <tbody></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="quote"><div class="wrap">
+  <div class="sec-head reveal"><span class="sec-num">04 / QUOTE SANITY + FIELD KIT</span>
+    <h2 class="title">Before you sign,<br><span class="hl">check the ₹/kW.</span></h2>
+    <p class="sec-sub">Published 2026 installer comparisons put small residential turnkey systems around ₹60,000–75,000/kW before subsidy, larger roofs lower. Paste any quote; SunLedger places it against the band and tells you what to interrogate.</p></div>
+  <div class="two-col">
+    <div class="desk reveal"><div class="desk-bar"><span class="t"><span class="dot"></span> Quote checker</span></div>
+      <div class="pad">
+        <div class="field-row">
+          <div class="field"><label for="qQuote">Quoted price (₹, before subsidy)</label><input id="qQuote" type="number" min="0" step="1000" value="195000"></div>
+          <div class="field"><label for="qKwp">System size (kWp)</label><input id="qKwp" type="number" min="0" step="0.1" value="3"></div>
+        </div>
+        <div class="field"><label for="qCategory">Category</label><select id="qCategory"></select></div>
+        <div class="quote-out" id="quoteOut" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="desk reveal"><div class="desk-bar"><span class="t"><span class="dot"></span> Offline packet queue</span><span class="mono" id="queueStatus">0 packets</span></div>
+      <div class="pad">
+        <p class="hint">On a terrace with no signal, queue report packets here. They persist in this browser (localStorage) until you export them as JSON for sync — no account, no server.</p>
+        <ul class="queue-list" id="queueList"></ul>
+        <div class="cta-row">
+          <button class="btn btn-solid magnetic" id="exportQueue" type="button">Export packets (.json)</button>
+          <button class="btn btn-ghost magnetic" id="clearQueue" type="button">Clear queue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <div class="sec-head reveal"><span class="sec-num">05 / PRICING</span>
+    <h2 class="title">Arithmetic is free.<br><span class="serif">Workflow pays.</span></h2>
+    <p class="sec-sub" id="pricingNote"></p></div>
+  <div class="plans reveal" id="plans"></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="sec-head reveal"><span class="sec-num">06 / GO-LIVE + FAQ</span>
+    <h2 class="title">From ledger<br><span class="hl">to live plant.</span></h2></div>
+  <div class="two-col">
+    <div class="desk reveal"><div class="desk-bar"><span class="t"><span class="dot"></span> Go-live checklist</span><span class="mono" id="checkProgress">0 / 8</span></div>
+      <div class="pad"><ul class="checklist" id="checklist"></ul></div>
+    </div>
+    <div class="faq reveal" id="faqList"></div>
+  </div>
+  <div class="sources reveal"><h3>Sources checked 23 Dec 2026</h3><ul id="sourceList"></ul>
+    <p class="note">Rules, tariffs and prices change. Verify subsidy eligibility on the PM Surya Ghar national portal and metering terms with your DISCOM before committing money. SunLedger estimates; it does not guarantee generation, savings, subsidy or payback.</p></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="foot-big">SUN<span>LEDGER</span></div>
+  <p>Built by <strong>Jude Davies</strong>, B.Tech CSE (AI &amp; ML), Atlas SkillTech University, Mumbai — Batch of 2028. Open source under MIT. Independent of every installer named on this page.</p>
+  <p class="mono-note">Static site · zero dependencies · your data stays in your browser</p>
+</div></footer>
+<script src="dist/app.js" defer></script>
+</body>
+</html>
